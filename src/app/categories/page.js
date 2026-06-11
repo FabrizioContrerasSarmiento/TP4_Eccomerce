@@ -1,11 +1,27 @@
 import Link from "next/link";
-
+import Image from "next/image";
 import { getCategories } from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
 
 export default async function CategoriesPage() {
   const categories = await getCategories();
+
+  function getCategoryImage(name) {
+    switch (name) {
+      case "Hover Sedan":
+        return "/images/home/default-sedan.png";
+
+      case "Cyber SUV":
+        return "/images/home/default-suv.png";
+
+      case "HyperSport":
+        return "/images/home/default-hyper.png";
+
+      default:
+        return "/images/home/default-sedan.png";
+    }
+  }
 
   return (
     <main className="min-h-screen bg-slate-50 px-6 py-10 text-slate-900">
@@ -18,7 +34,8 @@ export default async function CategoriesPage() {
             Rubros del ecommerce
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-600">
-            Cada categoria lista los productos asociados desde su pagina publica.
+            Cada categoria lista los productos asociados desde su pagina
+            publica.
           </p>
         </section>
 
@@ -40,6 +57,12 @@ export default async function CategoriesPage() {
                 <p className="mt-2 text-sm text-slate-600">
                   {category.description || "Sin descripcion"}
                 </p>
+                <Image
+                  src={getCategoryImage(category.name)}
+                  alt={category.name}
+                  width={500}
+                  height={300}
+                />
               </Link>
             ))}
           </div>
