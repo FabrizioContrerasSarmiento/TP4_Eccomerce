@@ -11,6 +11,7 @@ function serializeProduct(product) {
     price: product.price,
     stock: product.stock,
     image: product.image,
+    customizableOptions: product.customizableOptions,
     categories: (product.categories || []).map((category) => {
       if (category?.name) {
         return serializeCategory(category);
@@ -37,9 +38,7 @@ export async function getProducts() {
 export async function getProductById(id) {
   await connectDB();
 
-  const product = await Product.findById(id)
-    .populate("categories")
-    .lean();
+  const product = await Product.findById(id).populate("categories").lean();
 
   return product ? serializeProduct(product) : null;
 }

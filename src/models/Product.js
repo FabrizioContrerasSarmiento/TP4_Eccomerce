@@ -34,13 +34,21 @@ const productSchema = new mongoose.Schema(
         ref: "Category",
       },
     ],
+    customizableOptions: {
+      colors: [String],
+      wheels: [String],
+      energyType: [String],
+    },
   },
   {
     timestamps: true,
   }
 );
 
-if (mongoose.models.Product && !mongoose.models.Product.schema.path("categories")) {
+if (
+  mongoose.models.Product &&
+  !mongoose.models.Product.schema.path("categories")
+) {
   mongoose.deleteModel("Product");
 }
 

@@ -14,9 +14,18 @@ function getProductPayload(formData) {
     price: Number(formData.get("price")),
     stock: Number(formData.get("stock")),
     image: formData.get("image"),
+
     categories: formData
       .getAll("categories")
       .filter((categoryId) => mongoose.Types.ObjectId.isValid(categoryId)),
+
+    customizableOptions: {
+      colors: ["Neon Blue", "Plasma Red", "Chrome Silver"],
+
+      wheels: ["Neon Sport", "Anti-Gravity"],
+
+      energyType: ["Electric", "Solar", "Hydrogen", "Fusion"],
+    },
   };
 }
 
@@ -48,10 +57,14 @@ export async function updateProduct(id, _previousState, formData) {
   try {
     await connectDB();
 
-    const product = await Product.findByIdAndUpdate(id, getProductPayload(formData), {
-      new: true,
-      runValidators: true,
-    });
+    const product = await Product.findByIdAndUpdate(
+      id,
+      getProductPayload(formData),
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
 
     if (!product) {
       return { ok: false, message: "Producto no encontrado." };

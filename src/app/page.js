@@ -13,9 +13,7 @@ export default async function Home() {
           <p className="text-sm uppercase tracking-[0.3em] text-emerald-300">
             Programacion 3
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold">
-            Productos
-          </h1>
+          <h1 className="mt-4 max-w-3xl text-4xl font-semibold">Productos</h1>
           <p className="mt-4 max-w-2xl text-base text-slate-600">
             Catalogo publico del ecommerce. La administracion queda disponible
             en /dashboard.

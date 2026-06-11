@@ -82,7 +82,15 @@ export default function ProductGrid({ products = [] }) {
               </div>
             ) : null}
 
-            <p className="mt-4 text-sm text-slate-500">Stock: {product.stock}</p>
+            <p className="mt-4 text-sm text-slate-500">
+              Stock: {product.stock}
+            </p>
+            <Link
+              href={`/product/${product._id}`}
+              className="mt-4 inline-block rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white"
+            >
+              Ver producto
+            </Link>
           </div>
         </article>
       ))}
