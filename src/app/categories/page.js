@@ -24,45 +24,139 @@ export default async function CategoriesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-10 text-slate-900">
-      <div className="mx-auto max-w-6xl">
-        <section className="mb-8">
-          <p className="text-sm uppercase tracking-[0.3em] text-emerald-500">
-            Categorias
+    <main className="min-h-screen bg-black text-white">
+      <div className="mx-auto max-w-7xl px-6 py-20">
+        <section className="mb-24 text-center">
+          <p className="font-orbitron text-cyan-400 tracking-[0.5em] uppercase text-sm">
+            Quantum Collection
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold">
-            Rubros del ecommerce
+
+          <h1 className="mt-6 font-orbitron text-7xl font-black uppercase">
+            Vehicle Classes
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-slate-600">
-            Cada categoria lista los productos asociados desde su pagina
-            publica.
+
+          <p className="mx-auto mt-8 max-w-3xl text-lg text-slate-400">
+            Explore the three mobility divisions developed by Quantum Motors.
           </p>
         </section>
 
         {categories.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
-            Todavia no hay categorias cargadas.
-          </p>
+          <div className="rounded-3xl border border-cyan-500/20 bg-white/5 p-12 text-center">
+            <p className="text-slate-400">
+              Todavía no hay categorías cargadas.
+            </p>
+          </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((category) => (
+          <div className="space-y-32">
+            {categories.map((category, index) => (
               <Link
                 key={category._id}
-                className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-200 hover:bg-emerald-50"
                 href={`/category/${category._id}`}
+                className="
+                group
+                relative
+                block
+                overflow-hidden
+              "
               >
-                <h2 className="text-xl font-semibold text-slate-950">
-                  {category.name}
-                </h2>
-                <p className="mt-2 text-sm text-slate-600">
-                  {category.description || "Sin descripcion"}
-                </p>
-                <Image
-                  src={getCategoryImage(category.name)}
-                  alt={category.name}
-                  width={500}
-                  height={300}
-                />
+                {/* Número gigante */}
+                <div
+                  className="
+                  absolute
+                  right-0
+                  top-0
+                  font-orbitron
+                  text-[12rem]
+                  font-black
+                  text-white/[0.03]
+                  pointer-events-none
+                  select-none
+                "
+                >
+                  {`0${index + 1}`}
+                </div>
+
+                <div
+                  className={`
+                  grid
+                  items-center
+                  gap-12
+                  lg:grid-cols-12
+                  ${index % 2 !== 0 ? "lg:grid-flow-col-dense" : ""}
+                `}
+                >
+                  {/* Imagen */}
+                  <div
+                    className={`
+                    lg:col-span-7
+                    ${index % 2 !== 0 ? "lg:col-start-6" : ""}
+                  `}
+                  >
+                    <div className="overflow-hidden rounded-[32px] border border-cyan-500/10">
+                      <Image
+                        src={getCategoryImage(category.name)}
+                        alt={category.name}
+                        width={1200}
+                        height={700}
+                        className="
+                        w-full
+                        transition-all
+                        duration-700
+                        group-hover:scale-105
+                      "
+                      />
+                    </div>
+                  </div>
+
+                  {/* Texto */}
+                  <div
+                    className={`
+                    lg:col-span-5
+                    ${index % 2 !== 0 ? "lg:col-start-1" : ""}
+                  `}
+                  >
+                    <p className="font-orbitron text-cyan-400 tracking-[0.5em] uppercase text-sm">
+                      Category
+                    </p>
+
+                    <h2
+                      className="
+                      mt-6
+                      font-orbitron
+                      text-6xl
+                      font-black
+                      uppercase
+                      leading-none
+                    "
+                    >
+                      {category.name}
+                    </h2>
+
+                    <div className="mt-8 h-px w-32 bg-cyan-500" />
+
+                    <p className="mt-8 max-w-xl text-lg leading-relaxed text-slate-400">
+                      {category.description}
+                    </p>
+
+                    <div
+                      className="
+                      mt-10
+                      inline-flex
+                      items-center
+                      border-b
+                      border-cyan-400
+                      pb-2
+                      text-cyan-300
+                      uppercase
+                      tracking-[0.3em]
+                      transition
+                      group-hover:text-white
+                    "
+                    >
+                      Explore →
+                    </div>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>

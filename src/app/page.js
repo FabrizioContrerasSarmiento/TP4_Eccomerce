@@ -1,27 +1,118 @@
 import ProductGrid from "@/components/ProductGrid";
 import { getProducts } from "@/lib/products";
+import HeroSection from "@/components/customHome/HeroSection";
+import FeaturedVehicles from "@/components/customHome/FeatureVehicles";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const products = await getProducts();
 
-  return (
-    <main className="min-h-screen bg-slate-50 px-6 py-10 text-slate-900">
-      <div className="mx-auto max-w-6xl">
-        <section className="mb-8">
-          <p className="text-sm uppercase tracking-[0.3em] text-emerald-300">
-            Programacion 3
-          </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold">Productos</h1>
-          <p className="mt-4 max-w-2xl text-base text-slate-600">
-            Catalogo publico del ecommerce. La administracion queda disponible
-            en /dashboard.
-          </p>
-        </section>
+  const featuredProducts = products.slice(0, 3);
 
-        <ProductGrid products={products} />
+  return (
+    <main className="min-h-screen bg-black  text-slate-900">
+      <HeroSection />
+
+      <section className="mx-auto max-w-7xl px-6 py-18 text-center">
+        <p className="text-sm uppercase tracking-[0.5em] text-cyan-400">
+          Quantum Motors
+        </p>
+
+        <h2 className="mt-4 text-5xl text-white font-extrabold uppercase tracking-[0.2em]">
+          Vehículos Destacados
+        </h2>
+
+        <p className="mx-auto mt-6 max-w-3xl text-slate-400">
+          Descubra la nueva generación de movilidad impulsada por tecnologías
+          Electric, Solar, Hydrogen y Fusion.
+        </p>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-6 pb-10">
+        <FeaturedVehicles products={featuredProducts} />
       </div>
+
+      <section className="mx-auto max-w-7xl px-6 pb-10">
+        <div className="mb-15 text-center">
+          <p className="font-orbitron text-cyan-400 tracking-[0.5em] uppercase text-sm">
+            Power Systems
+          </p>
+
+          <h2 className="mt-6 font-orbitron text-6xl font-black uppercase text-white">
+            Future Energy
+          </h2>
+        </div>
+
+        <div className="space-y-10">
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+            <div className="lg:col-span-3">
+              <span className="font-orbitron text-[5rem] text-white/5">01</span>
+            </div>
+
+            <div className="lg:col-span-9">
+              <h3 className="font-orbitron text-3xl text-cyan-300">ELECTRIC</h3>
+
+              <p className="mt-4 max-w-2xl text-slate-400 text-lg">
+                Sistema de propulsión optimizado para ciudades inteligentes,
+                ofreciendo aceleración instantánea y máxima eficiencia
+                energética.
+              </p>
+            </div>
+          </div>
+
+          <div className="h-px bg-white/5" />
+
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+            <div className="lg:col-span-3">
+              <span className="font-orbitron text-[5rem] text-white/5">02</span>
+            </div>
+
+            <div className="lg:col-span-9">
+              <h3 className="font-orbitron text-3xl text-cyan-300">SOLAR</h3>
+
+              <p className="mt-4 max-w-2xl text-slate-400 text-lg">
+                Paneles inteligentes integrados capaces de recuperar energía
+                durante cada trayecto y extender la autonomía del vehículo.
+              </p>
+            </div>
+          </div>
+
+          <div className="h-px bg-white/5" />
+
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+            <div className="lg:col-span-3">
+              <span className="font-orbitron text-[5rem] text-white/5">03</span>
+            </div>
+
+            <div className="lg:col-span-9">
+              <h3 className="font-orbitron text-3xl text-cyan-300">HYDROGEN</h3>
+
+              <p className="mt-4 max-w-2xl text-slate-400 text-lg">
+                Tecnología de hidrógeno de última generación diseñada para
+                ofrecer grandes distancias sin comprometer el rendimiento.
+              </p>
+            </div>
+          </div>
+
+          <div className="h-px bg-white/5" />
+
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+            <div className="lg:col-span-3">
+              <span className="font-orbitron text-[5rem] text-white/5">04</span>
+            </div>
+
+            <div className="lg:col-span-9">
+              <h3 className="font-orbitron text-3xl text-cyan-300">FUSION</h3>
+
+              <p className="mt-4 max-w-2xl text-slate-400 text-lg">
+                La máxima expresión tecnológica de Quantum Motors. Potencia
+                extrema, autonomía avanzada y rendimiento sin límites.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

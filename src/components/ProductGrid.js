@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useFavorites } from "@/context/FavoritesContext";
 
 function getProductImageSrc(image) {
   if (!image) {
@@ -22,6 +23,8 @@ export default function ProductGrid({ products = [] }) {
     );
   }
 
+  const { addFavorite, isFavorite } = useFavorites();
+
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
@@ -30,6 +33,32 @@ export default function ProductGrid({ products = [] }) {
           className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
         >
           <div className="relative aspect-[4/3] bg-slate-100">
+            <button
+              onClick={() =>
+                addFavorite({
+                  id: product._id,
+                  name: product.name,
+                  image: product.image,
+                  price: product.price,
+                })
+              }
+              className="
+      absolute
+      top-4
+      right-4
+      z-20
+      rounded-full
+      bg-black/50
+      p-3
+      text-red-500
+      backdrop-blur-md
+      transition
+      hover:scale-110
+    "
+            >
+              ❤
+            </button>
+
             {product.image ? (
               <Image
                 alt={product.name}
@@ -85,6 +114,7 @@ export default function ProductGrid({ products = [] }) {
             <p className="mt-4 text-sm text-slate-500">
               Stock: {product.stock}
             </p>
+
             <Link
               href={`/product/${product._id}`}
               className="mt-4 inline-block rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white"

@@ -1,17 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins, Orbitron } from "next/font/google";
 
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { FavoritesProvider } from "@/context/FavoritesContext";
 
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const orbitron = Orbitron({
   subsets: ["latin"],
+  variable: "--font-orbitron",
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata = {
@@ -21,13 +25,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <Navbar />
-        {children}
+    <html lang="en" className="h-full antialiased">
+      <body
+        className={`${poppins.className}  ${orbitron.variable} min-h-full flex flex-col`}
+      >
+        <CartProvider>
+          <FavoritesProvider>
+            <Navbar />
+
+            {children}
+
+            <Footer />
+          </FavoritesProvider>
+        </CartProvider>
       </body>
     </html>
   );
