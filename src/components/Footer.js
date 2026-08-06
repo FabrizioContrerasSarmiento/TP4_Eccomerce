@@ -1,4 +1,11 @@
+"use client";
+
+import Link from "next/link";
+import { useUser } from "@/context/UserContext";
+
 export default function Footer() {
+  const { activeUser } = useUser();
+
   return (
     <footer className="border-t border-cyan-500/20 bg-black backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-center md:flex-row md:text-left">
@@ -13,17 +20,28 @@ export default function Footer() {
         </div>
 
         <div className="flex gap-6 text-sm uppercase tracking-wider">
-          <a href="#" className="text-slate-400 transition hover:text-cyan-400">
+          <Link
+            href="/"
+            className="text-slate-400 transition hover:text-cyan-400"
+          >
             Home
-          </a>
+          </Link>
 
-          <a href="#" className="text-slate-400 transition hover:text-cyan-400">
+          <Link
+            href="/categories"
+            className="text-slate-400 transition hover:text-cyan-400"
+          >
             Categories
-          </a>
+          </Link>
 
-          <a href="#" className="text-slate-400 transition hover:text-cyan-400">
-            Dashboard
-          </a>
+          {activeUser?.role === "admin" && (
+            <Link
+              href="/dashboard"
+              className="text-slate-400 transition hover:text-cyan-400"
+            >
+              Dashboard
+            </Link>
+          )}
         </div>
       </div>
 

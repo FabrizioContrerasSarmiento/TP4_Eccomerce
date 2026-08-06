@@ -14,7 +14,7 @@ export function CartProvider({ children }) {
           p.id === item.id &&
           p.color === item.color &&
           p.wheel === item.wheel &&
-          p.energy === item.energy
+          p.energy === item.energy,
       );
 
       if (existingItem) {
@@ -24,7 +24,7 @@ export function CartProvider({ children }) {
           p.wheel === item.wheel &&
           p.energy === item.energy
             ? { ...p, quantity: p.quantity + 1 }
-            : p
+            : p,
         );
       }
 
@@ -35,8 +35,8 @@ export function CartProvider({ children }) {
   const increaseQuantity = (index) => {
     setCart((prev) =>
       prev.map((item, i) =>
-        i === index ? { ...item, quantity: item.quantity + 1 } : item
-      )
+        i === index ? { ...item, quantity: item.quantity + 1 } : item,
+      ),
     );
   };
 
@@ -44,14 +44,18 @@ export function CartProvider({ children }) {
     setCart((prev) =>
       prev
         .map((item, i) =>
-          i === index ? { ...item, quantity: item.quantity - 1 } : item
+          i === index ? { ...item, quantity: item.quantity - 1 } : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   };
 
   const removeItem = (index) => {
     setCart((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const clearCart = () => {
+    setCart([]);
   };
 
   return (
@@ -62,6 +66,7 @@ export function CartProvider({ children }) {
         increaseQuantity,
         decreaseQuantity,
         removeItem,
+        clearCart,
       }}
     >
       {children}

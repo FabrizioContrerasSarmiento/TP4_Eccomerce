@@ -42,19 +42,7 @@ export default function ProductGrid({ products = [] }) {
                   price: product.price,
                 })
               }
-              className="
-      absolute
-      top-4
-      right-4
-      z-20
-      rounded-full
-      bg-black/50
-      p-3
-      text-red-500
-      backdrop-blur-md
-      transition
-      hover:scale-110
-    "
+              className="absolute top-4 right-4 z-20 rounded-full bg-black/50  p-3  text-red-500  backdrop-blur-md  transition    hover:scale-110"
             >
               ❤
             </button>
@@ -106,7 +94,7 @@ export default function ProductGrid({ products = [] }) {
                     >
                       {category.name}
                     </Link>
-                  )
+                  ),
                 )}
               </div>
             ) : null}

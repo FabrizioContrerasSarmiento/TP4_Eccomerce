@@ -2,8 +2,16 @@ import ProductGrid from "@/components/ProductGrid";
 import { getProducts } from "@/lib/products";
 import HeroSection from "@/components/customHome/HeroSection";
 import FeaturedVehicles from "@/components/customHome/FeatureVehicles";
+import Link from "next/link";
+import Image from "next/image";
+import AboutSection from "@/components/aboutSection";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = {
+  title: "Quantum Motors | Futuristic Vehicles",
+  description: "Explore the next generation of futuristic vehicles.",
+};
 
 export default async function Home() {
   const products = await getProducts();
@@ -20,20 +28,18 @@ export default async function Home() {
         </p>
 
         <h2 className="mt-4 text-5xl text-white font-extrabold uppercase tracking-[0.2em]">
-          Vehículos Destacados
+          Featured Vehicles
         </h2>
 
         <p className="mx-auto mt-6 max-w-3xl text-slate-400">
-          Descubra la nueva generación de movilidad impulsada por tecnologías
-          Electric, Solar, Hydrogen y Fusion.
+          Discover the next generation of mobility powered by Electric, Solar,
+          Hydrogen, and Fusion technologies.
         </p>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 pb-10">
-        <FeaturedVehicles products={featuredProducts} />
-      </div>
+      <FeaturedVehicles products={products} />
 
-      <section className="mx-auto max-w-7xl px-6 pb-10">
+      <section className="mx-auto max-w-7xl px-10 pb-10 py-10">
         <div className="mb-15 text-center">
           <p className="font-orbitron text-cyan-400 tracking-[0.5em] uppercase text-sm">
             Power Systems
@@ -45,7 +51,7 @@ export default async function Home() {
         </div>
 
         <div className="space-y-10">
-          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4 mx-auto w-[80%]">
             <div className="lg:col-span-3">
               <span className="font-orbitron text-[5rem] text-white/5">01</span>
             </div>
@@ -54,16 +60,15 @@ export default async function Home() {
               <h3 className="font-orbitron text-3xl text-cyan-300">ELECTRIC</h3>
 
               <p className="mt-4 max-w-2xl text-slate-400 text-lg">
-                Sistema de propulsión optimizado para ciudades inteligentes,
-                ofreciendo aceleración instantánea y máxima eficiencia
-                energética.
+                Optimized propulsion system for smart cities, delivering instant
+                acceleration and maximum energy efficiency.
               </p>
             </div>
           </div>
 
           <div className="h-px bg-white/5" />
 
-          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4 mx-auto w-[80%]">
             <div className="lg:col-span-3">
               <span className="font-orbitron text-[5rem] text-white/5">02</span>
             </div>
@@ -72,15 +77,15 @@ export default async function Home() {
               <h3 className="font-orbitron text-3xl text-cyan-300">SOLAR</h3>
 
               <p className="mt-4 max-w-2xl text-slate-400 text-lg">
-                Paneles inteligentes integrados capaces de recuperar energía
-                durante cada trayecto y extender la autonomía del vehículo.
+                Integrated smart solar panels capable of harvesting energy
+                during every journey, extending the vehicle's driving range.
               </p>
             </div>
           </div>
 
           <div className="h-px bg-white/5" />
 
-          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4 mx-auto w-[80%]">
             <div className="lg:col-span-3">
               <span className="font-orbitron text-[5rem] text-white/5">03</span>
             </div>
@@ -89,15 +94,15 @@ export default async function Home() {
               <h3 className="font-orbitron text-3xl text-cyan-300">HYDROGEN</h3>
 
               <p className="mt-4 max-w-2xl text-slate-400 text-lg">
-                Tecnología de hidrógeno de última generación diseñada para
-                ofrecer grandes distancias sin comprometer el rendimiento.
+                Next-generation hydrogen technology engineered to deliver
+                long-range performance without compromising power.
               </p>
             </div>
           </div>
 
           <div className="h-px bg-white/5" />
 
-          <div className="grid lg:grid-cols-12 gap-6 items-center py-4">
+          <div className="grid lg:grid-cols-12 gap-6 items-center py-4 mx-auto w-[80%]">
             <div className="lg:col-span-3">
               <span className="font-orbitron text-[5rem] text-white/5">04</span>
             </div>
@@ -106,13 +111,14 @@ export default async function Home() {
               <h3 className="font-orbitron text-3xl text-cyan-300">FUSION</h3>
 
               <p className="mt-4 max-w-2xl text-slate-400 text-lg">
-                La máxima expresión tecnológica de Quantum Motors. Potencia
-                extrema, autonomía avanzada y rendimiento sin límites.
+                The ultimate technological achievement of Quantum Motors.
+                Extreme power, advanced range, and limitless performance.
               </p>
             </div>
           </div>
         </div>
       </section>
+      <AboutSection />
     </main>
   );
 }
