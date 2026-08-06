@@ -7,7 +7,7 @@ import { getCategoryById } from "@/lib/categories";
 import { getProductsByCategory } from "@/lib/products";
 import FavoriteButton from "@/components/FavoriteButton";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({ params }) {
   const { idcat } = await params;
