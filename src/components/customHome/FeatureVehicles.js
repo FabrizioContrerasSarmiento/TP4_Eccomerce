@@ -46,7 +46,7 @@ export default function FeaturedVehicles({ products }) {
                 <Image
                   src={`/images/products/${product.image}`}
                   alt={product.name}
-                  width={1000}
+                  width={8000}
                   height={600}
                   className="rounded-[2em] w-full object-contain vehicle-image"
                 />
